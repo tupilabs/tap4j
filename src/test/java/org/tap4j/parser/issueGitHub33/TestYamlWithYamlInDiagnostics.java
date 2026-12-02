@@ -106,8 +106,8 @@ public class TestYamlWithYamlInDiagnostics {
     public void testYamlWithYamlInDiagnostics() {
         TapConsumer tapConsumer = TapConsumerFactory.makeTap13YamlConsumer();
         TestSet testSet = tapConsumer.load(new File(Objects.requireNonNull(TestDirectives.class
-                .getResource("/org/tap4j/parser/issueGitHub33/issue-33_tap_stream.tap"))
-            .getFile()));
+                        .getResource("/org/tap4j/parser/issueGitHub33/issue-33_tap_stream.tap"))
+                .getFile()));
 
         assertEquals(1, testSet.getTestResults().size());
 
@@ -118,46 +118,46 @@ public class TestYamlWithYamlInDiagnostics {
         String multiLineYaml = (String) yaml.get("raw_output");
 
         assertEquals("""
-                Running some_test
-                .....
-                ================================================================================
-                Verification failed.
-
-                    ---------------------
-                    Framework Diagnostic:
-                    ---------------------
-                    ContainsSubstring failed.
-                    --> The string must contain the substring.
-
-                    Actual String:
-                        TAP version 13
-                        1..2
-                          ---
-                            datetime: 2013-09-12T08:35:14
-                          ...
-                        ok 1 - testcases.SingleSilentTest
-                          ---
-                            datetime: 2013-09-12T08:35:15
-                            raw_output:
-                          ...
-                        not ok 2 - testcases.SimpleTestWithSharedFixture
-                          ---
-                            datetime: 2013-09-12T08:35:16
-                            raw_output:
-                          ...
-
-                    Expected Substring:
-
-                        ok 2 - testcases.SimpleTestWithSharedFixture
-                          ---
-                            datetime: 2013-09-12T08:35:16
-                          ...
-
-                ================================================================================
-                Done some_test
-                __________
-                """,
-            multiLineYaml);
+                        Running some_test
+                        .....
+                        ================================================================================
+                        Verification failed.
+                        
+                            ---------------------
+                            Framework Diagnostic:
+                            ---------------------
+                            ContainsSubstring failed.
+                            --> The string must contain the substring.
+                        
+                            Actual String:
+                                TAP version 13
+                                1..2
+                                  ---
+                                    datetime: 2013-09-12T08:35:14
+                                  ...
+                                ok 1 - testcases.SingleSilentTest
+                                  ---
+                                    datetime: 2013-09-12T08:35:15
+                                    raw_output:
+                                  ...
+                                not ok 2 - testcases.SimpleTestWithSharedFixture
+                                  ---
+                                    datetime: 2013-09-12T08:35:16
+                                    raw_output:
+                                  ...
+                        
+                            Expected Substring:
+                        
+                                ok 2 - testcases.SimpleTestWithSharedFixture
+                                  ---
+                                    datetime: 2013-09-12T08:35:16
+                                  ...
+                        
+                        ================================================================================
+                        Done some_test
+                        __________
+                        """,
+                multiLineYaml);
     }
 
 }

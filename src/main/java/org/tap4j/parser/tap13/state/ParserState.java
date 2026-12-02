@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,51 +21,49 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-package org.tap4j.util;
+package org.tap4j.parser.tap13.state;
 
 /**
- * TAP versions.
+ * Defines the possible states of the TAP 13 parser during input processing.
  *
- * @since 1.0
+ * <p>These states represent the parser's progress through the TAP input,
+ * including normal test processing, diagnostic processing, bailout handling,
+ * and completion.</p>
+ *
+ * @since 5.0
  */
-public enum TapVersionValues {
-
-    //CHECKSTYLE:OFF
-    /**
-     * Valid values.
-     */
-    TAP_1(1), TAP_2(2), TAP_3(3), TAP_4(4), TAP_5(5), TAP_6(6), TAP_7(7), TAP_8(8), TAP_9(9), TAP_10(10), TAP_11(11), TAP_12(12), TAP_13(13);
-    //CHECKSTYLE:ON
+public enum ParserState {
 
     /**
-     * The TAP version.
-     */
-    private final Integer version;
-
-    /**
-     * Constructor with parameter.
+     * The parser has not yet started processing test results.
      *
-     * @param version TAP version number
+     * <p>This is the initial state when a parser context is created.</p>
      */
-    TapVersionValues(Integer version) {
-        this.version = version;
-    }
+    INITIAL,
 
     /**
-     * Get the TAP version value.
+     * The parser is processing test results.
      *
-     * @return TAP version value
+     * <p>This state is entered when a test plan or test result is processed.</p>
      */
-    public Integer getValue() {
-        return this.version;
-    }
+    READING_TESTS,
 
     /**
-     * {@inheritDoc}
+     * The parser is processing diagnostic data associated with a test result.
      */
-    @Override
-    public String toString() {
-        return this.version.toString();
-    }
+    READING_DIAGNOSTICS,
 
+    /**
+     * The parser has encountered a TAP bailout.
+     *
+     * <p>Normal input processing must not continue after this state is reached.</p>
+     */
+    BAILED_OUT,
+
+    /**
+     * The parser has finished processing the TAP input.
+     *
+     * <p>No additional events can be accepted after this state is reached.</p>
+     */
+    FINISHED
 }

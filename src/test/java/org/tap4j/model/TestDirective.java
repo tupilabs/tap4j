@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.model;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -46,14 +47,14 @@ public class TestDirective {
 
     @Test
     public void testDirective() {
-        assertEquals("Not implemented yet.", directive.getReason());
-        assertEquals(DirectiveValues.TODO, directive.getDirectiveValue());
+        assertEquals("Not implemented yet.", directive.reason());
+        assertEquals(DirectiveValues.TODO, directive.directiveValue());
     }
 
     @Test
     public void testNoReason() {
         directive = new Directive(DirectiveValues.SKIP, null);
-        assertNull(directive.getReason());
+        assertNull(directive.reason());
     }
 
 }

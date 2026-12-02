@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,6 +23,7 @@
  */
 package org.tap4j.model;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -37,22 +38,21 @@ public class TapElement implements Serializable {
     /**
      * Serial Version UID.
      */
+    @Serial
     private static final long serialVersionUID = 9108597596777603763L;
 
     /**
      * Input line indentation.
      */
     protected int indentation;
-
-    /**
-     * Iterable object returned by SnakeYAML.
-     */
-    private Map<String, Object> diagnostic = new LinkedHashMap<>();
-
     /**
      * Comment.
      */
     protected Comment comment;
+    /**
+     * Iterable object returned by SnakeYAML.
+     */
+    private Map<String, Object> diagnostic = new LinkedHashMap<>();
 
     /**
      * Get the indentation of the corresponding input line.
@@ -65,6 +65,7 @@ public class TapElement implements Serializable {
 
     /**
      * YAML diagnostic information.
+     *
      * @return the YAML diagnostic as a map
      */
     public Map<String, Object> getDiagnostic() {
@@ -73,6 +74,7 @@ public class TapElement implements Serializable {
 
     /**
      * YAML diagnostic information setter.
+     *
      * @param diagnostic TAP element YAML diagnostic map
      */
     public void setDiagnostic(Map<String, Object> diagnostic) {
@@ -80,16 +82,16 @@ public class TapElement implements Serializable {
     }
 
     /**
-     * @param comment Comment.
-     */
-    public void setComment(Comment comment) {
-        this.comment = comment;
-    }
-
-    /**
      * @return Comment.
      */
     public Comment getComment() {
         return this.comment;
+    }
+
+    /**
+     * @param comment Comment.
+     */
+    public void setComment(Comment comment) {
+        this.comment = comment;
     }
 }

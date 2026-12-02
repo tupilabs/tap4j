@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,12 +23,12 @@
  */
 package org.tap4j.consumer;
 
-import java.io.File;
-
 import org.tap4j.model.TestSet;
 import org.tap4j.parser.Parser;
 import org.tap4j.parser.ParserException;
-import org.tap4j.parser.Tap13Parser;
+import org.tap4j.parser.tap13.Tap13Parser;
+
+import java.io.File;
 
 /**
  * Implementation of a TAP Consumer. It can use different TAP parsers. The
@@ -53,12 +53,13 @@ public class TapConsumerImpl implements TapConsumer {
      * Default constructor.
      */
     public TapConsumerImpl() {
-        parser = new Tap13Parser();
+        parser = new Tap13Parser(true);
         testSet = new TestSet();
     }
 
     /**
      * Constructor with a parser.
+     *
      * @param parser a parser
      */
     public TapConsumerImpl(Parser parser) {
@@ -82,7 +83,7 @@ public class TapConsumerImpl implements TapConsumer {
             this.testSet = this.parser.parseFile(file);
         } catch (ParserException e) {
             throw new TapConsumerException("Failed to parse file " + file
-                                            + ": " + e.getMessage(), e);
+                    + ": " + e.getMessage(), e);
         }
         return this.testSet;
     }
@@ -96,7 +97,7 @@ public class TapConsumerImpl implements TapConsumer {
             this.testSet = this.parser.parseTapStream(tapStream);
         } catch (ParserException e) {
             throw new TapConsumerException("Failed to parse TAP Stream "
-                                            + tapStream + ": " + e.getMessage(), e);
+                    + tapStream + ": " + e.getMessage(), e);
         }
         return this.testSet;
     }
@@ -110,7 +111,7 @@ public class TapConsumerImpl implements TapConsumer {
             this.testSet = this.parser.parseTapStream(tapStream);
         } catch (ParserException e) {
             throw new TapConsumerException("Failed to parse TAP Stream "
-                                            + tapStream + ": " + e.getMessage(), e);
+                    + tapStream + ": " + e.getMessage(), e);
         }
         return this.testSet;
     }

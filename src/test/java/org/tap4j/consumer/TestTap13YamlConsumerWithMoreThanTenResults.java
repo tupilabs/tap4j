@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,11 +21,12 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.consumer;
 
 import org.junit.jupiter.api.Test;
 import org.tap4j.model.TestSet;
-import org.tap4j.parser.Tap13Parser;
+import org.tap4j.parser.tap13.Tap13Parser;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

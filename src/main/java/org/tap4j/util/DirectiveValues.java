@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -52,15 +52,8 @@ public enum DirectiveValues {
     }
 
     /**
-     * {@inheritDoc}
-     */
-    @Override
-    public String toString() {
-        return this.textValue;
-    }
-
-    /**
      * Get a directive value for a given string.
+     *
      * @param textValue String
      * @return Directive value
      */
@@ -71,6 +64,14 @@ public enum DirectiveValues {
             return DirectiveValues.TODO;
         }
         return null;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public String toString() {
+        return this.textValue;
     }
 
 }

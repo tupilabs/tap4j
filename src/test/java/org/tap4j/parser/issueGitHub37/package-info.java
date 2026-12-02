@@ -24,6 +24,7 @@
 
 /**
  * Tests for issue 37 in GitHub - https://github.com/tupilabs/tap4j/issues/37
+ *
  * @author Bruno P. Kinoshita
  * @since 4.1.1
  */

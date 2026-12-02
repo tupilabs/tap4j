@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -102,13 +102,6 @@ public class DumperOptions {
     }
 
     /**
-     * @param indent the indent to set
-     */
-    public void setIndent(int indent) {
-        this.indent = indent;
-    }
-
-    /**
      * @return the indent
      */
     public int getIndent() {
@@ -116,10 +109,10 @@ public class DumperOptions {
     }
 
     /**
-     * @param spaces the spaces to set
+     * @param indent the indent to set
      */
-    public void setSpaces(int spaces) {
-        this.spaces = spaces;
+    public void setIndent(int indent) {
+        this.indent = indent;
     }
 
     /**
@@ -130,10 +123,10 @@ public class DumperOptions {
     }
 
     /**
-     * @param allowEmptyTestPlan the allowEmptyTestPlan to set
+     * @param spaces the spaces to set
      */
-    public void setAllowEmptyTestPlan(boolean allowEmptyTestPlan) {
-        this.allowEmptyTestPlan = allowEmptyTestPlan;
+    public void setSpaces(int spaces) {
+        this.spaces = spaces;
     }
 
     /**
@@ -141,6 +134,13 @@ public class DumperOptions {
      */
     public boolean isAllowEmptyTestPlan() {
         return allowEmptyTestPlan;
+    }
+
+    /**
+     * @param allowEmptyTestPlan the allowEmptyTestPlan to set
+     */
+    public void setAllowEmptyTestPlan(boolean allowEmptyTestPlan) {
+        this.allowEmptyTestPlan = allowEmptyTestPlan;
     }
 
     /**

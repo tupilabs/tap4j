@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,12 +23,12 @@
  */
 package org.tap4j.model;
 
+import org.tap4j.util.StatusValues;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
-
-import org.tap4j.util.StatusValues;
 
 /**
  * A Test Set is the top element in a TAP File. It holds references to the
@@ -43,37 +43,30 @@ public class TestSet implements Serializable {
      */
     @Serial
     private static final long serialVersionUID = 114777557084672201L;
-
-    /**
-     * TAP Header.
-     */
-    private Header header;
-
-    /**
-     * TAP Plan.
-     */
-    private Plan plan;
-
     /**
      * List of TAP Lines.
      */
     private final List<TapElement> tapLines = new LinkedList<>();
-
     /**
      * List of Test Results.
      */
     private final List<TestResult> testResults = new LinkedList<>();
-
     /**
      * List of Bail-Outs.
      */
     private final List<BailOut> bailOuts = new LinkedList<>();
-
     /**
      * List of comments.
      */
     private final List<Comment> comments = new LinkedList<>();
-
+    /**
+     * TAP Header.
+     */
+    private Header header;
+    /**
+     * TAP Plan.
+     */
+    private Plan plan;
     /**
      * TAP Footer.
      */
@@ -137,7 +130,7 @@ public class TestSet implements Serializable {
     }
 
     /**
-     * @return List of Bail Outs.
+     * @return List of Bail-Outs.
      */
     public List<BailOut> getBailOuts() {
         return this.bailOuts;
@@ -188,7 +181,7 @@ public class TestSet implements Serializable {
 
     /**
      * @param comment Comment. Whether you could add to the Comment list or not.
-     * @return True if could successfully add the comment.
+     * @return True if it could successfully add the comment.
      */
     public boolean addComment(Comment comment) {
         comments.add(comment);

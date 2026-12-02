@@ -1,6 +1,40 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+out/
+
+# Eclipse
 .project
 .classpath
 .settings/
+.metadata/
+
+# Maven
 target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+
+# Gradle
+.gradle/
+build/
+
+# Test reports
 test-output/
-.idea
+surefire-reports/
+failsafe-reports/
+
+# Java compiled files
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

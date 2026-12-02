@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,11 +23,6 @@
  */
 package org.tap4j.representer;
 
-import java.io.PrintWriter;
-import java.io.StringWriter;
-import java.util.List;
-import java.util.Map;
-
 import org.tap4j.model.BailOut;
 import org.tap4j.model.Comment;
 import org.tap4j.model.Footer;
@@ -39,6 +34,11 @@ import org.tap4j.model.TestSet;
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.DumperOptions.LineBreak;
 import org.yaml.snakeyaml.Yaml;
+
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.util.List;
+import java.util.Map;
 
 /**
  * A TAP 13 representer.
@@ -136,19 +136,19 @@ public class Tap13Representer implements Representer {
         }
         printFiller(pw);
         pw.append(testResult.getStatus().toString());
-        pw.append(String.valueOf(' ')).append(Integer.toString(testResult.getTestNumber()));
-        if (testResult.getDescription() != null && testResult.getDescription().trim().length() > 0) {
-            pw.append(String.valueOf(' ')).append(testResult.getDescription());
+        pw.append(' ').append(Integer.toString(testResult.getTestNumber()));
+        if (testResult.getDescription() != null && !testResult.getDescription().trim().isEmpty()) {
+            pw.append(' ').append(testResult.getDescription());
         }
         if (testResult.getDirective() != null) {
-            pw.append(" # ").append(testResult.getDirective().getDirectiveValue().toString());
-            String reason = testResult.getDirective().getReason();
-            if (reason != null && reason.trim().length() > 0) {
-                pw.append(String.valueOf(' ')).append(testResult.getDirective().getReason());
+            pw.append(" # ").append(testResult.getDirective().directiveValue().toString());
+            String reason = testResult.getDirective().reason();
+            if (reason != null && !reason.trim().isEmpty()) {
+                pw.append(' ').append(testResult.getDirective().reason());
             }
         }
         List<Comment> comments = testResult.getComments();
-        if (comments.size() > 0) {
+        if (!comments.isEmpty()) {
             for (Comment comment : comments) {
                 if (comment.isInline()) {
                     pw.append(' ');
@@ -170,7 +170,7 @@ public class Tap13Representer implements Representer {
         printFiller(pw);
         pw.append("Bail out!");
         if (bailOut.getReason() != null) {
-            pw.append(String.valueOf(' ')).append(bailOut.getReason());
+            pw.append(' ').append(bailOut.getReason());
         }
         if (bailOut.getComment() != null) {
             pw.append(' ');
@@ -207,7 +207,7 @@ public class Tap13Representer implements Representer {
             pw.append(String.valueOf(plan.getInitialTestNumber())).append("..").append(String.valueOf(plan.getLastTestNumber()));
             if (plan.getSkip() != null) {
                 pw.append(" skip ");
-                pw.append(plan.getSkip().getReason());
+                pw.append(plan.getSkip().reason());
             }
             if (plan.getComment() != null) {
                 pw.append(' ');
@@ -216,7 +216,7 @@ public class Tap13Representer implements Representer {
             printDiagnostic(pw, plan);
             pw.append(LINE_SEPARATOR);
         } else {
-            if (options.isAllowEmptyTestPlan() == Boolean.FALSE) {
+            if (!options.isAllowEmptyTestPlan()) {
                 throw new RepresenterException("Missing required TAP Plan");
             }
         }

@@ -1,7 +1,7 @@
 1..7
 ok 1 - S::test_1
 ok 2 - S::test_2
-not 3 44 - Failure: test_3
+not ok 3 44 - Failure: test_3
   ---
   message: 'Failed asserting that Y matches expected X.'
   severity: fail

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.model;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -38,11 +39,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class TestTAPPlan {
 
-    protected Plan simplePlan;
-    protected Plan skipAllPlan;
     protected final static Integer INITIAL_TEST_NUMBER = 1;
     protected final static Integer LAST_TEST_NUMBER = 3;
     protected final static String REASON = "Function not yet implemented.";
+    protected Plan simplePlan;
+    protected Plan skipAllPlan;
 
     @BeforeEach
     public void setUp() {
@@ -69,18 +70,18 @@ public class TestTAPPlan {
         assertEquals(LAST_TEST_NUMBER, skipAllPlan.getLastTestNumber());
         assertTrue(skipAllPlan.isSkip());
         assertNotNull(skipAllPlan.getSkip());
-        assertEquals(TestTAPPlan.REASON, skipAllPlan.getSkip().getReason());
+        assertEquals(TestTAPPlan.REASON, skipAllPlan.getSkip().reason());
         skipAllPlan = new Plan(skipAllPlan.getInitialTestNumber(),
-            skipAllPlan.getLastTestNumber(), skipAllPlan.getSkip());
+                skipAllPlan.getLastTestNumber(), skipAllPlan.getSkip());
         assertNotNull(skipAllPlan);
         assertNotNull(skipAllPlan.getSkip());
-        assertEquals(REASON, skipAllPlan.getSkip().getReason());
+        assertEquals(REASON, skipAllPlan.getSkip().reason());
     }
 
     @Test
     public void testSkip() {
         SkipPlan skip = skipAllPlan.getSkip();
-        assertEquals(REASON, skip.getReason());
+        assertEquals(REASON, skip.reason());
     }
 
 }

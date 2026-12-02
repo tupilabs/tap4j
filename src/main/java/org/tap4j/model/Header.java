@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,9 +23,11 @@
  */
 package org.tap4j.model;
 
+import java.io.Serial;
+
 /**
  * TAP Header. Each TAP File has at most one header in the beginning of it. The
- * only thing that can precede the Header are comments. However a Header is not
+ * only thing that can precede the Header are comments. However, a Header is not
  * required in a TAP File (i.e. the Header is optional).
  *
  * @since 1.0
@@ -35,6 +37,7 @@ public class Header extends TapElement {
     /**
      * Serial Version UID.
      */
+    @Serial
     private static final long serialVersionUID = -3823455733333632836L;
 
     /**

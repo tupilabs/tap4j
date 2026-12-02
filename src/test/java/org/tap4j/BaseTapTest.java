@@ -27,7 +27,7 @@ import org.tap4j.consumer.TapConsumer;
 import org.tap4j.consumer.TapConsumerImpl;
 import org.tap4j.model.TestSet;
 import org.tap4j.parser.Parser;
-import org.tap4j.parser.Tap13Parser;
+import org.tap4j.parser.tap13.Tap13Parser;
 
 import java.io.File;
 import java.util.Objects;
@@ -51,15 +51,15 @@ public class BaseTapTest {
      * Get a test set for the given parser and file name.
      *
      * @param parser Parser.
-     * @param name   File name.
+     * @param name File name.
      * @return Test Set.
      */
     protected TestSet getTestSet(Parser parser, String name) {
         TapConsumer consumer = getConsumer(parser);
         return consumer
-            .load(new File(Objects.requireNonNull(getClass()
-                    .getResource(name))
-                .getFile()));
+                .load(new File(Objects.requireNonNull(getClass()
+                                .getResource(name))
+                        .getFile()));
     }
 
     /**

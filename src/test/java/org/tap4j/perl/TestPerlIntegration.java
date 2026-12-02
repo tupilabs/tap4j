@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.perl;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -56,7 +57,7 @@ public class TestPerlIntegration {
 
     private static final Integer SUCCESS_EXIT_CODE = 0;
     private static final boolean isWindows = System.getProperty("os.name")
-        .contains("Windows");
+            .contains("Windows");
 
     private TapProducer tapProducer = null;
 
@@ -92,14 +93,14 @@ public class TestPerlIntegration {
             tapProducer.dump(testSet, tempFile);
         } catch (ProducerException tpe) {
             fail("Failed to dump Test Set to file [" + tempFile + "]: " +
-                tpe.getMessage());
+                    tpe.getMessage());
         }
 
         Integer exitCode = 1;
 
         try {
             exitCode = this.executePerlCommand(new String[]{
-                "--planned=2"
+                    "--planned=2"
             }, tempFile);
         } catch (Throwable t) {
             fail("Failed to execute Perl command: " + t.getMessage());
@@ -140,14 +141,14 @@ public class TestPerlIntegration {
             tapProducer.dump(testSet, tempFile);
         } catch (ProducerException tpe) {
             fail("Failed to dump Test Set to file [" + tempFile + "]: " +
-                tpe.getMessage());
+                    tpe.getMessage());
         }
 
         Integer exitCode = 1;
 
         try {
             exitCode = this.executePerlCommand(new String[]{
-                "--passed", "2"
+                    "--passed", "2"
             }, tempFile);
         } catch (Throwable t) {
             fail("Failed to execute Perl command: " + t.getMessage());
@@ -188,14 +189,14 @@ public class TestPerlIntegration {
             tapProducer.dump(testSet, tempFile);
         } catch (ProducerException tpe) {
             fail("Failed to dump Test Set to file [" + tempFile + "]: " +
-                tpe.getMessage());
+                    tpe.getMessage());
         }
 
         Integer exitCode = 1;
 
         try {
             exitCode = this.executePerlCommand(new String[]{
-                "--failed", "1"
+                    "--failed", "1"
             }, tempFile);
         } catch (Throwable t) {
             fail("Failed to execute Perl command: " + t.getMessage());
@@ -218,7 +219,7 @@ public class TestPerlIntegration {
 
         TestResult result1 = new TestResult(StatusValues.NOT_OK, 1);
         result1
-            .setDirective(new Directive(DirectiveValues.TODO, "Sample test"));
+                .setDirective(new Directive(DirectiveValues.TODO, "Sample test"));
         testSet.addTestResult(result1);
 
         TestResult result2 = new TestResult(StatusValues.OK, 2);
@@ -238,14 +239,14 @@ public class TestPerlIntegration {
             tapProducer.dump(testSet, tempFile);
         } catch (ProducerException tpe) {
             fail("Failed to dump Test Set to file [" + tempFile + "]: " +
-                tpe.getMessage());
+                    tpe.getMessage());
         }
 
         Integer exitCode = 1;
 
         try {
             exitCode = this.executePerlCommand(new String[]{
-                "--todo", "1"
+                    "--todo", "1"
             }, tempFile);
         } catch (Throwable t) {
             fail("Failed to execute Perl command: " + t.getMessage());
@@ -268,7 +269,7 @@ public class TestPerlIntegration {
 
         TestResult result1 = new TestResult(StatusValues.NOT_OK, 1);
         result1
-            .setDirective(new Directive(DirectiveValues.SKIP, "Sample test"));
+                .setDirective(new Directive(DirectiveValues.SKIP, "Sample test"));
         testSet.addTestResult(result1);
 
         TestResult result2 = new TestResult(StatusValues.OK, 2);
@@ -288,14 +289,14 @@ public class TestPerlIntegration {
             tapProducer.dump(testSet, tempFile);
         } catch (ProducerException tpe) {
             fail("Failed to dump Test Set to file [" + tempFile + "]: " +
-                tpe.getMessage());
+                    tpe.getMessage());
         }
 
         Integer exitCode = 1;
 
         try {
             exitCode = this.executePerlCommand(new String[]{
-                "--skipped", "1"
+                    "--skipped", "1"
             }, tempFile);
         } catch (Throwable t) {
             fail("Failed to execute Perl command: " + t.getMessage());
@@ -318,7 +319,7 @@ public class TestPerlIntegration {
 
         TestResult result1 = new TestResult(StatusValues.NOT_OK, 1);
         result1
-            .setDirective(new Directive(DirectiveValues.TODO, "Sample test"));
+                .setDirective(new Directive(DirectiveValues.TODO, "Sample test"));
         testSet.addTestResult(result1);
 
         TestResult result2 = new TestResult(StatusValues.OK, 2);
@@ -333,7 +334,7 @@ public class TestPerlIntegration {
 
         TestResult result5 = new TestResult(StatusValues.OK, 5);
         result5.setDirective(new Directive(DirectiveValues.TODO,
-            "someday who knows"));
+                "someday who knows"));
         testSet.addTestResult(result5);
 
         TestResult result6 = new TestResult(StatusValues.NOT_OK, 6);
@@ -353,15 +354,15 @@ public class TestPerlIntegration {
             tapProducer.dump(testSet, tempFile);
         } catch (ProducerException tpe) {
             fail("Failed to dump Test Set to file [" + tempFile + "]: " +
-                tpe.getMessage());
+                    tpe.getMessage());
         }
 
         Integer exitCode = 1;
 
         try {
             exitCode = this.executePerlCommand(new String[]{
-                "--planned", "6", "--passed", "4", // TODO in not_ok => ok
-                "--failed", "2", "--todo", "2", "--skipped", "1"
+                    "--planned", "6", "--passed", "4", // TODO in not_ok => ok
+                    "--failed", "2", "--todo", "2", "--skipped", "1"
             }, tempFile);
         } catch (Throwable t) {
             fail("Failed to execute Perl command: " + t.getMessage());
@@ -406,7 +407,7 @@ public class TestPerlIntegration {
             commands.add(perlCommand.toString());
 
             Process p = Runtime.getRuntime().exec(commands
-                .toArray(new String[0]));
+                    .toArray(new String[0]));
 
             errorLevel = p.waitFor();
         } catch (Throwable e) {

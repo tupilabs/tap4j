@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.parser.issue3525607;
 
 import org.junit.jupiter.api.Test;
@@ -43,22 +44,22 @@ public class TestIssue3525607 extends BaseTapTest {
     @Test
     public void testTestResultWithCommentDiagnostics() {
         final String tap = """
-            1..2
-            ok 1 - OK
-            # No errors found
-            not ok 2
-            # Invalid stream character
-            # Missing end transmission signal
-            # Aborting mission!
-            ok""";
+                1..2
+                ok 1 - OK
+                # No errors found
+                not ok 2
+                # Invalid stream character
+                # Missing end transmission signal
+                # Aborting mission!
+                ok""";
         final TestSet testSet = getConsumer().load(tap);
         assertEquals("No errors found",
-            testSet.getTestResult(1).getComments().getFirst().getText());
+                testSet.getTestResult(1).getComments().getFirst().getText());
         final String expected = """
-            Invalid stream character
-            Missing end transmission signal
-            Aborting mission!
-            """;
+                Invalid stream character
+                Missing end transmission signal
+                Aborting mission!
+                """;
         final StringBuilder actualCommentText = new StringBuilder();
         final TestResult testResult = testSet.getTestResult(2);
         final List<Comment> comments = testResult.getComments();

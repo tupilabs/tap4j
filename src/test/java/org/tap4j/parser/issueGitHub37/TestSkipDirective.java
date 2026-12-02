@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010-2015 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,13 +21,16 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.parser.issueGitHub37;
 
 import org.junit.jupiter.api.Test;
 import org.tap4j.consumer.TapConsumer;
 import org.tap4j.consumer.TapConsumerImpl;
 import org.tap4j.model.TestSet;
-import org.tap4j.parser.Tap13Parser;
+import org.tap4j.parser.tap13.Tap13Parser;
+
+import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -41,15 +44,15 @@ public class TestSkipDirective {
 
     @Test
     public void testSkipDirectivePresent() {
-        TapConsumer consumer = new TapConsumerImpl(new Tap13Parser("ISO-8859-1", false,  false));
+        TapConsumer consumer = new TapConsumerImpl(new Tap13Parser(false, false, StandardCharsets.ISO_8859_1));
         TestSet ts = consumer.load("""
-            #cat /var/lib/jenkins/jobs/gh-mellanox-v1.8-PR/builds/137/tap-master-files/cov_stat.tap
-            not ok 1 #SKIP
-            ok 2 - coverity found no issues for oshmem
-            ok 3 - coverity found no issues for yalla
-            ok 4 - coverity found no issues for mxm
-            ok 5 - coverity found no issues for fca
-            ok 6 - coverity found no issues for hcoll""");
+                #cat /var/lib/jenkins/jobs/gh-mellanox-v1.8-PR/builds/137/tap-master-files/cov_stat.tap
+                not ok 1 #SKIP
+                ok 2 - coverity found no issues for oshmem
+                ok 3 - coverity found no issues for yalla
+                ok 4 - coverity found no issues for mxm
+                ok 5 - coverity found no issues for fca
+                ok 6 - coverity found no issues for hcoll""");
         assertNotNull(ts.getTestResults().getFirst().getDirective());
     }
 

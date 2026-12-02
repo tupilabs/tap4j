@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.consumer.issue3504508;
 
 import org.junit.jupiter.api.Test;
@@ -28,7 +29,7 @@ import org.tap4j.BaseTapTest;
 import org.tap4j.consumer.TapConsumer;
 import org.tap4j.consumer.TapConsumerFactory;
 import org.tap4j.model.TestSet;
-import org.tap4j.parser.Tap13Parser;
+import org.tap4j.parser.tap13.Tap13Parser;
 import org.tap4j.producer.Producer;
 import org.tap4j.producer.TapProducer;
 
@@ -51,27 +52,27 @@ public class TestIssue3504508 extends BaseTapTest {
         final TestSet testSet = getTestSet(new Tap13Parser(/* enable subtests*/ true), "/org/tap4j/consumer/issue3504508/sample.tap");
         assertNull(testSet.getTestResult(1).getSubtest());
         assertNotNull(testSet.getTestResult(2).getSubtest()
-            .getTestResult(2).getSubtest());
+                .getTestResult(2).getSubtest());
         assertEquals(3, testSet.getTestResults().size());
     }
 
     @Test
     public void testProducingSubtests() {
         final String expected = """
-            1..3
-            ok 1 - First test
-                1..2
-                ok 1 - This is a subtest
+                1..3
+                ok 1 - First test
                     1..2
                     ok 1 - This is a subtest
+                        1..2
+                        ok 1 - This is a subtest
+                        ok 2 - So is this
                     ok 2 - So is this
-                ok 2 - So is this
-            ok 2 - An example subtest
-            ok 3 - Third test
-            """;
+                ok 2 - An example subtest
+                ok 3 - Third test
+                """;
         final TapConsumer consumer = TapConsumerFactory.makeTap13YamlConsumer();
         final TestSet testSet = consumer.load(new File(Objects.requireNonNull(TestIssue3504508.class
-            .getResource("/org/tap4j/consumer/issue3504508/sample.tap")).getFile()));
+                .getResource("/org/tap4j/consumer/issue3504508/sample.tap")).getFile()));
         final Producer producer = new TapProducer();
         assertEquals(expected, producer.dump(testSet));
     }

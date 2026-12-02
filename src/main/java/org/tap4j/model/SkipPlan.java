@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,39 +23,36 @@
  */
 package org.tap4j.model;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
  * TAP element for a plan that is skipped.
  *
+ * @param reason The reason for the skip.
  * @since 1.0
  */
-public class SkipPlan implements Serializable {
+public record SkipPlan(String reason) implements Serializable {
 
     /**
      * Serial Version UID.
      */
+    @Serial
     private static final long serialVersionUID = 9108007596777603763L;
-
-    /**
-     * The reason for the skip.
-     */
-    private final String reason;
 
     /**
      * Constructor with parameter.
      *
      * @param reason Skip reason.
      */
-    public SkipPlan(String reason) {
-        super();
-        this.reason = reason;
+    public SkipPlan {
     }
 
     /**
      * @return Skip reason.
      */
-    public String getReason() {
+    @Override
+    public String reason() {
         return this.reason;
     }
 

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.producer;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -57,12 +58,11 @@ import static org.junit.jupiter.api.Assertions.fail;
 public class TestTap13YamlProducer {
 
     private static final Integer TAP_VERSION = 13;
+    private static final Integer INITIAL_TEST_STEP = 1;
     private Producer tapProducer;
     private TestSet testSet;
     // Temp file to where we output the generated tap stream.
     private File tempFile;
-
-    private static final Integer INITIAL_TEST_STEP = 1;
 
     @BeforeEach
     public void setUp() {
@@ -188,7 +188,7 @@ public class TestTap13YamlProducer {
 
         TestSet testSet = new TestSet();
         TestResult okTestResult = new TestResult(StatusValues.OK,
-            1);
+                1);
         assertTrue(testSet.addTestResult(okTestResult));
 
         assertNull(testSet.getPlan());
@@ -210,7 +210,7 @@ public class TestTap13YamlProducer {
 
         TestSet testSet = new TestSet();
         TestResult okTestResult = new TestResult(StatusValues.OK,
-            1);
+                1);
         assertTrue(testSet.addTestResult(okTestResult));
 
         assertNull(testSet.getPlan());
@@ -229,7 +229,7 @@ public class TestTap13YamlProducer {
 
         TestSet testSet = new TestSet();
         TestResult okTestResult = new TestResult(StatusValues.OK,
-            1);
+                1);
         assertTrue(testSet.addTestResult(okTestResult));
 
         assertNull(testSet.getPlan());
@@ -249,7 +249,7 @@ public class TestTap13YamlProducer {
         final Producer tapProducer = new TapProducer();
         final TestSet testSet = new TestSet();
         final TestResult okTestResult = new TestResult(StatusValues.OK,
-            1);
+                1);
         assertTrue(testSet.addTestResult(okTestResult));
         assertNull(testSet.getPlan());
         final Plan plan = new Plan(1, 1);

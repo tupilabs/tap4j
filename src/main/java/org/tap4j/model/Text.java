@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,9 +23,11 @@
  */
 package org.tap4j.model;
 
+import java.io.Serial;
+
 /**
  * An ordinary text. It can be added to the TestSet, however it isn't parsed by
- * the TAP Consumer. Used only for debugging, customization or back
+ * the TAP Consumer. Used only for debugging, customisation or back
  * compatibility.
  *
  * @since 1.0
@@ -35,6 +37,7 @@ public class Text extends TapResult {
     /**
      * Serial Version UID.
      */
+    @Serial
     private static final long serialVersionUID = 5408008204269040841L;
 
     /**

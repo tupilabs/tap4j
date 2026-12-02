@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,17 +23,17 @@
  */
 package org.tap4j.producer;
 
+import org.tap4j.model.TestSet;
+import org.tap4j.representer.Representer;
+import org.tap4j.representer.RepresenterException;
+import org.tap4j.representer.Tap13Representer;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.Charset;
-
-import org.tap4j.model.TestSet;
-import org.tap4j.representer.Representer;
-import org.tap4j.representer.RepresenterException;
-import org.tap4j.representer.Tap13Representer;
 
 /**
  * TAP Producer is responsible for writing the TAP Stream onto some media.

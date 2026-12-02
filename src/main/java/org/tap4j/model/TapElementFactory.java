@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2016 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,13 +23,14 @@
  */
 package org.tap4j.model;
 
-import java.util.regex.Matcher;
-
 import org.tap4j.util.DirectiveValues;
 import org.tap4j.util.StatusValues;
 
+import java.util.regex.Matcher;
+
 /**
  * Factory to produce {@link TapElement}s from given textual source.
+ *
  * @since 4.2.0
  */
 public final class TapElementFactory {
@@ -44,6 +45,7 @@ public final class TapElementFactory {
     /**
      * Create a {@link TapElement} given a TAP stream line. If any TAP element matches the line, it is returned,
      * {@code null} is returned otherwise.
+     *
      * @param tapLine TAP stream line
      * @return a {@link TapElement} created with from the given TAP stream line, or {@code null} if not a valid token
      */
@@ -78,7 +80,7 @@ public final class TapElementFactory {
         if (m.matches()) {
             String skip = m.group(7);
             String comment = m.group(9);
-            SkipPlan skipPlan = skip != null && skip.trim().length() > 0 ? new SkipPlan(skip) : null;
+            SkipPlan skipPlan = skip != null && !skip.trim().isEmpty() ? new SkipPlan(skip) : null;
             Plan plan = new Plan(Integer.parseInt(m.group(2)), Integer.parseInt(m.group(4)), skipPlan);
             addComment(plan, comment);
             plan.indentation = m.group(1).length();
@@ -99,12 +101,12 @@ public final class TapElementFactory {
         if (m.matches()) {
             String testNumberText = m.group(3);
             int testNumber = 0;
-            if (testNumberText != null && !testNumberText.trim().equals("")) {
+            if (testNumberText != null && !testNumberText.trim().isEmpty()) {
                 testNumber = Integer.parseInt(testNumberText);
             }
             TestResult testResult = new TestResult(StatusValues.get(m.group(2)), testNumber);
             String comment = m.group(9);
-            if (comment != null && comment.trim().length() > 0) {
+            if (comment != null && !comment.trim().isEmpty()) {
                 final Comment c = new Comment(comment, true);
                 testResult.setComment(c);
                 testResult.addComment(c);
@@ -123,6 +125,7 @@ public final class TapElementFactory {
 
     /**
      * Create a text element. This element is created when none of the other elements have matched the TAP stream line.
+     *
      * @param tapLine TAP stream line
      * @return a {@link Text} TAP element
      */
@@ -142,11 +145,12 @@ public final class TapElementFactory {
 
     /**
      * Add a comment to a {@link TapElement}, as long as the comment is not empty.
+     *
      * @param element TAP element
      * @param comment a comment
      */
     public static void addComment(TapElement element, String comment) {
-        if (comment != null && comment.trim().length() > 0) {
+        if (comment != null && !comment.trim().isEmpty()) {
             element.setComment(new Comment(comment, true));
         }
     }

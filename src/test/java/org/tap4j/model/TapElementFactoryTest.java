@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2016 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.model;
 
 import org.junit.jupiter.api.Test;
@@ -34,6 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * Tests for {@link TapElementFactory}.
+ *
  * @since 4.2.0
  */
 public class TapElementFactoryTest {
@@ -101,7 +103,7 @@ public class TapElementFactoryTest {
         assertEquals(3, Objects.requireNonNull(plan).getIndentation());
         assertEquals(12, plan.getInitialTestNumber().intValue());
         assertEquals(50, plan.getLastTestNumber().intValue());
-        assertEquals("to avoid failures", plan.getSkip().getReason());
+        assertEquals("to avoid failures", plan.getSkip().reason());
     }
 
     @Test
@@ -133,14 +135,14 @@ public class TapElementFactoryTest {
         testResult = (TestResult) TapElementFactory.createTapElement("  ok 15 #SKIP");
         assertEquals(2, Objects.requireNonNull(testResult).getIndentation());
         assertEquals(15, testResult.getTestNumber().intValue());
-        assertEquals(DirectiveValues.SKIP, testResult.getDirective().getDirectiveValue());
+        assertEquals(DirectiveValues.SKIP, testResult.getDirective().directiveValue());
         assertEquals(StatusValues.OK, testResult.getStatus());
 
         testResult = (TestResult) TapElementFactory.createTapElement("  ok 15 #TODO fixme");
         assertEquals(2, Objects.requireNonNull(testResult).getIndentation());
         assertEquals(15, testResult.getTestNumber().intValue());
-        assertEquals(DirectiveValues.TODO, testResult.getDirective().getDirectiveValue());
-        assertEquals("fixme", testResult.getDirective().getReason());
+        assertEquals(DirectiveValues.TODO, testResult.getDirective().directiveValue());
+        assertEquals("fixme", testResult.getDirective().reason());
         assertEquals(StatusValues.OK, testResult.getStatus());
 
         testResult = (TestResult) TapElementFactory.createTapElement("  ok 22 bummer");

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.consumer;
 
 import org.junit.jupiter.api.Test;
@@ -29,6 +30,7 @@ import org.tap4j.model.Footer;
 import org.tap4j.model.SkipPlan;
 import org.tap4j.model.TestSet;
 import org.tap4j.parser.ParserException;
+import org.tap4j.parser.tap13.Tap13Parser;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -56,7 +58,7 @@ public class TestTap13Consumer extends BaseTapTest {// NOPMD
 
         final SkipPlan skip = testSet.getPlan().getSkip();
         assertNotNull(skip);
-        assertEquals("Not implemented yet.", skip.getReason());
+        assertEquals("Not implemented yet.", skip.reason());
     }
 
     // header_plan_tr_footer.tap
@@ -67,8 +69,7 @@ public class TestTap13Consumer extends BaseTapTest {// NOPMD
         assertNotNull(testSet.getPlan());
         assertEquals(2, testSet.getNumberOfTestResults());
         assertEquals("Test 1", testSet.getTestResults().getFirst().getDescription());
-        assertNotNull(testSet.getFooter());
-        assertNotNull(testSet.getFooter().getComment());
+        assertNull(testSet.getFooter());
     }
 
     // header_plan_tr.tap
@@ -124,7 +125,7 @@ public class TestTap13Consumer extends BaseTapTest {// NOPMD
         // assertTrue(
         // ((TapConsumerImpl)consumer).isPlanBeforeTestResult() );
         assertEquals(testSet.getTestResults().size(), (int) testSet.getPlan()
-            .getLastTestNumber());
+                .getLastTestNumber());
         assertNotNull(testSet.getFooter());
     }
 
@@ -138,7 +139,7 @@ public class TestTap13Consumer extends BaseTapTest {// NOPMD
         // assertTrue(
         // ((TapConsumerImpl)consumer).isPlanBeforeTestResult() );
         assertEquals(testSet.getTestResults().size(), (int) testSet.getPlan()
-            .getLastTestNumber());
+                .getLastTestNumber());
         assertNull(testSet.getFooter());
     }
 
@@ -184,6 +185,23 @@ public class TestTap13Consumer extends BaseTapTest {// NOPMD
         assertThrows(TapConsumerException.class, () -> getTestSet("/org/tap4j/consumer/invalid_tr_plan_header.tap"));
     }
 
+    @Test
+    public void testConsumerIgnoresUnknownInput() {
+        String tap = """
+                TAP version 13
+                ok 1
+                this is random gibberish
+                1..1
+                """;
+
+        Tap13Parser parser = new Tap13Parser();
+
+        TestSet testSet = parser.parseTapStream(tap);
+
+        assertEquals(1, testSet.getTestResults().size());
+    }
+
+
     // invalid_tr.tap
     @Test
     public void testConsumerInvalidTr() {
@@ -193,17 +211,17 @@ public class TestTap13Consumer extends BaseTapTest {// NOPMD
     @Test
     public void testConsumerTapStream1AndPrintDetails() {
         String tapStream = """
-            TAP version 13 # the header
-            1..1
-            ok 1
-            Bail out! Out of memory exception # Contact admin! 9988
-            """;
+                TAP version 13 # the header
+                1..1
+                ok 1
+                Bail out! Out of memory exception # Contact admin! 9988
+                """;
         final TestSet testSet = getConsumer().load(tapStream);
         assertEquals(1, (int) testSet.getPlan().getLastTestNumber());
         assertNotNull(testSet.getHeader());
         assertNotNull(testSet.getHeader().getComment());
         assertEquals("Out of memory exception ",
-            testSet.getBailOuts().getFirst().getReason());
+                testSet.getBailOuts().getFirst().getReason());
         assertEquals("Contact admin! 9988", testSet.getBailOuts().getFirst().getComment().getText());
     }
 

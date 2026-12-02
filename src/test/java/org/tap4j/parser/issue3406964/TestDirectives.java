@@ -54,7 +54,7 @@ public class TestDirectives {
         consumer = TapConsumerFactory.makeTap13YamlConsumer();
 
         TestSet testSet = consumer.load(new File(Objects.requireNonNull(TestDirectives.class
-                .getResource("/org/tap4j/parser/issue3406964/ihaveskips.tap"))
+                        .getResource("/org/tap4j/parser/issue3406964/ihaveskips.tap"))
                 .getFile()));
         assertNotNull(testSet, "Empty Test Set");
         assertEquals(3, testSet.getTestResults().size(), "Wrong number of tests");
@@ -62,20 +62,20 @@ public class TestDirectives {
         TestResult tr1 = testSet.getTestResult(1);
         Directive directive = tr1.getDirective();
 
-        assertSame(DirectiveValues.SKIP, directive.getDirectiveValue());
+        assertSame(DirectiveValues.SKIP, directive.directiveValue());
 
         TestResult tr2 = testSet.getTestResult(2);
         directive = tr2.getDirective();
 
-        assertSame(DirectiveValues.SKIP, directive.getDirectiveValue());
-        assertEquals("me too", directive.getReason());
-        assertEquals("- Wrong version in path ", tr2.getDescription());
+        assertSame(DirectiveValues.SKIP, directive.directiveValue());
+        assertEquals("me too", directive.reason());
+        assertEquals("- Wrong version in path", tr2.getDescription());
 
         TestResult tr3 = testSet.getTestResult(3);
         directive = tr3.getDirective();
 
-        assertSame(DirectiveValues.SKIP, directive.getDirectiveValue());
-        assertEquals("well, then...", directive.getReason());
+        assertSame(DirectiveValues.SKIP, directive.directiveValue());
+        assertEquals("well, then...", directive.reason());
     }
 
     @Test
@@ -83,7 +83,7 @@ public class TestDirectives {
         consumer = TapConsumerFactory.makeTap13YamlConsumer();
 
         TestSet testSet = consumer.load(new File(Objects.requireNonNull(TestDirectives.class
-                .getResource("/org/tap4j/parser/issue3406964/ihavetodoes.tap"))
+                        .getResource("/org/tap4j/parser/issue3406964/ihavetodoes.tap"))
                 .getFile()));
         assertNotNull(testSet, "Empty Test Set");
         assertEquals(2, testSet.getTestResults().size(), "Wrong Number of Tests");
@@ -91,13 +91,13 @@ public class TestDirectives {
         TestResult tr1 = testSet.getTestResult(1);
         Directive directive = tr1.getDirective();
 
-        assertSame(DirectiveValues.TODO, directive.getDirectiveValue());
+        assertSame(DirectiveValues.TODO, directive.directiveValue());
 
         TestResult tr2 = testSet.getTestResult(2);
         directive = tr2.getDirective();
 
-        assertSame(DirectiveValues.TODO, directive.getDirectiveValue());
-        assertEquals("configure tail", directive.getReason());
+        assertSame(DirectiveValues.TODO, directive.directiveValue());
+        assertEquals("configure tail", directive.reason());
         assertEquals("", tr2.getDescription());
 
     }

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,6 +23,8 @@
  */
 package org.tap4j.model;
 
+import java.io.Serial;
+
 /**
  * A TAP Line. A TAP line represents a TestResult or a BailOut.
  *
@@ -33,6 +35,7 @@ public class TapResult extends TapElement {
     /**
      * Serial Version UID.
      */
+    @Serial
     private static final long serialVersionUID = 5602024143464978179L;
 
 }

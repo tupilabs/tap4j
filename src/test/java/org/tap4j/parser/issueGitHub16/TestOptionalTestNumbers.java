@@ -46,8 +46,8 @@ public class TestOptionalTestNumbers {
     public void testOptionalTestNumbers() {
         TapConsumer tapConsumer = TapConsumerFactory.makeTap13YamlConsumer();
         TestSet testSet = tapConsumer.load(new File(Objects.requireNonNull(TestDirectives.class
-                .getResource("/org/tap4j/parser/issueGitHub16/issue-16-tap-stream.tap"))
-            .getFile()));
+                        .getResource("/org/tap4j/parser/issueGitHub16/issue-16-tap-stream.tap"))
+                .getFile()));
 
         assertEquals(3, testSet.getTestResults().size());
     }

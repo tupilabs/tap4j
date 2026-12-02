@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.model;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -55,10 +56,10 @@ public class TestTAPTestResult {
         notOkTestResult.setTestNumber(2);
         okTestResultSkip = new TestResult(StatusValues.NOT_OK, 3);
         Directive skipDirective = new Directive(DirectiveValues.SKIP,
-            "Skip it until next release of the produce.");
+                "Skip it until next release of the produce.");
         okTestResultSkip.setDirective(skipDirective);
         final Comment comment = new Comment(
-            "This status is set to true in another method.");
+                "This status is set to true in another method.");
         comment.setInline(Boolean.TRUE);
         okTestResultSkip.addComment(comment);
     }
@@ -96,7 +97,7 @@ public class TestTAPTestResult {
     @Test
     public void testCommentText() {
         assertEquals("This status is set to true in another method.",
-            okTestResultSkip.getComments().getFirst().getText());
+                okTestResultSkip.getComments().getFirst().getText());
         okTestResult.setComments(Collections.emptyList());
         assertEquals(0, okTestResult.getComments().size());
     }

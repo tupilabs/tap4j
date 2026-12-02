@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,6 +23,8 @@
  */
 package org.tap4j.producer;
 
+import java.io.Serial;
+
 /**
  * Runtime exception used by TAP producers.
  *
@@ -33,6 +35,7 @@ public class ProducerException extends RuntimeException {
     /**
      * Serial Version UID.
      */
+    @Serial
     private static final long serialVersionUID = 5579591125440097408L;
 
     /**

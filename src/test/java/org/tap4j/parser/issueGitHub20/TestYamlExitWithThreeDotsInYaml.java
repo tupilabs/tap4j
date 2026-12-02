@@ -90,8 +90,8 @@ public class TestYamlExitWithThreeDotsInYaml {
     public void testYamlExitWithThreeDotsInYaml() {
         TapConsumer tapConsumer = TapConsumerFactory.makeTap13YamlConsumer();
         TestSet testSet = tapConsumer.load(new File(Objects.requireNonNull(TestDirectives.class
-                .getResource("/org/tap4j/parser/issueGitHub20/issue-20-tap-stream.tap"))
-            .getFile()));
+                        .getResource("/org/tap4j/parser/issueGitHub20/issue-20-tap-stream.tap"))
+                .getFile()));
 
         assertEquals(1, testSet.getTestResults().size());
 
@@ -102,13 +102,13 @@ public class TestYamlExitWithThreeDotsInYaml {
         String multiLineYaml = (String) yaml.get("raw_output");
 
         assertEquals("""
-            Running some_test
-            ..........
-            ..........
-            ...
-            Done some_test
-            __________
-            """, multiLineYaml);
+                Running some_test
+                ..........
+                ..........
+                ...
+                Done some_test
+                __________
+                """, multiLineYaml);
     }
 
 }

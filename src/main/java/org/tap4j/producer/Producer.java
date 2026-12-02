@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,11 +23,11 @@
  */
 package org.tap4j.producer;
 
-import java.io.File;
-import java.io.Writer;
-
 import org.tap4j.model.TestSet;
 import org.tap4j.representer.Representer;
+
+import java.io.File;
+import java.io.Writer;
 
 /**
  * Produces a TAP Stream.
@@ -57,13 +57,13 @@ public interface Producer {
     /**
      * Writes the TAP Stream into an output File.
      *
-     * This will choose an encoding for the output written to the file, using
+     * <p>This will choose an encoding for the output written to the file, using
      * the following rules. If this Producer's {@code Representer} is a
      * {@code Tap13Representer}, the chosen encoding will be taken from its
      * {@code Charset} option. In any other case, the chosen encoding will be
      * the system's default encoding. If that is not the correct encoding for
      * the file, the caller should wrap the file in a {@link Writer} for the
-     * correct encoding, and pass that to {@link #dump(TestSet,Writer)}.
+     * correct encoding, and pass that to {@link #dump(TestSet, Writer)}.</p>
      *
      * @param testSet TestSet
      * @param output Output File

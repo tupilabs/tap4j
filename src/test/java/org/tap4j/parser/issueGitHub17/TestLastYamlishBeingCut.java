@@ -79,8 +79,8 @@ public class TestLastYamlishBeingCut {
     public void testLastYamlishBeingCut() {
         TapConsumer tapConsumer = TapConsumerFactory.makeTap13YamlConsumer();
         TestSet testSet = tapConsumer.load(new File(Objects.requireNonNull(TestDirectives.class
-                .getResource("/org/tap4j/parser/issueGitHub17/issue-17-tap-stream.tap"))
-            .getFile()));
+                        .getResource("/org/tap4j/parser/issueGitHub17/issue-17-tap-stream.tap"))
+                .getFile()));
 
         assertEquals(2, testSet.getTestResults().size());
 

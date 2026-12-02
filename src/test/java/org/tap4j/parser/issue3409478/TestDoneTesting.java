@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.parser.issue3409478;
 
 import org.junit.jupiter.api.Test;
@@ -53,14 +54,26 @@ public class TestDoneTesting {
     @Test
     public void testDoneTesting() {
         String tapStream = """
-            ok 1 - Test1;
-            ok 2 - got document root
-            ok 3 - document root ok
-            1..3
-            ok""";
+                ok 1 - Test1;
+                ok 2 - got document root
+                ok 3 - document root ok
+                1..3
+                ok""";
 
         TestSet testSet = consumer.load(tapStream);
         assertEquals(3, testSet.getTestResults().size());
+    }
+
+    @Test
+    public void testUnnumberedResultBeforePlanIsNotMarker() {
+        TestSet testSet = consumer.load("ok\n1..1\n");
+        assertEquals(1, testSet.getTestResults().size());
+    }
+
+    @Test
+    public void testUnnumberedResultWithIncompletePlanIsNotMarker() {
+        TestSet testSet = consumer.load("1..2\nok 1\nok\n");
+        assertEquals(2, testSet.getTestResults().size());
     }
 
 }

@@ -59,13 +59,12 @@ import static org.junit.jupiter.api.Assertions.fail;
 public class TestProduceConsume {
 
     private static final Integer TAP_VERSION = 13;
+    private static final Integer INITIAL_TEST_STEP = 1;
     private Producer tapProducer;
     private TapConsumer tapConsumer;
     private TestSet testSet;
     // Temp file to where we output the generated tap stream.
     private File tempFile;
-
-    private static final Integer INITIAL_TEST_STEP = 1;
 
     @BeforeEach
     public void setUp() {
@@ -79,7 +78,7 @@ public class TestProduceConsume {
 
         Plan plan = new Plan(INITIAL_TEST_STEP, 3);
         Comment commentPlan = new Comment(
-                                          "Testing something with a plan that I do not know exactly what it is about!");
+                "Testing something with a plan that I do not know exactly what it is about!");
         plan.setComment(commentPlan);
         testSet.setPlan(plan);
 
@@ -137,7 +136,7 @@ public class TestProduceConsume {
                     .getNumberOfComments());
             assertNotNull(tapConsumer.getTestSet());
             assertEquals(StatusValues.OK,
-                testSet.getTestResult(1).getStatus());
+                    testSet.getTestResult(1).getStatus());
         }
     }
 

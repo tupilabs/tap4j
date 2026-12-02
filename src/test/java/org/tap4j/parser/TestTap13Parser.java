@@ -26,15 +26,18 @@ package org.tap4j.parser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.tap4j.model.TestSet;
+import org.tap4j.parser.tap13.Tap13Parser;
 
 import java.io.File;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Tests for TAP 13 Parser.
+ *
  * @since 4.0
  */
 public class TestTap13Parser {
@@ -65,9 +68,9 @@ public class TestTap13Parser {
     @Test
     public void testFooterWithAnEmptyComment() {
         String tap = """
-            1..1
-            ok 1
-            TAP end #""";
+                1..1
+                ok 1
+                TAP end #""";
         TestSet testSet = parser.parseTapStream(tap);
         assertNull(testSet.getFooter().getComment());
     }
@@ -75,20 +78,35 @@ public class TestTap13Parser {
     @Test
     public void testFooterWithComment() {
         String tap = """
-            1..1
-            ok 1
-            TAP end # a comment""";
+                1..1
+                ok 1
+                TAP end # a comment""";
         TestSet testSet = parser.parseTapStream(tap);
         assertEquals("a comment", testSet.getFooter().getComment().getText());
     }
 
     @Test
+    public void testTapEndFooter() {
+        TestSet testSet = new Tap13Parser().parseTapStream(
+                """
+                        TAP version 13
+                        1..1
+                        ok 1
+                        TAP End
+                        """
+        );
+
+        assertNotNull(testSet.getFooter());
+        assertEquals("TAP end", testSet.getFooter().getText());
+    }
+
+    @Test
     public void testHeader() {
         String tap = """
-            TAP version 13
-            1..1
-            ok 1
-            TAP end # a comment""";
+                TAP version 13
+                1..1
+                ok 1
+                TAP end # a comment""";
         TestSet testSet = parser.parseTapStream(tap);
         assertEquals(Integer.valueOf(13), testSet.getHeader().getVersion());
     }
@@ -96,20 +114,20 @@ public class TestTap13Parser {
     @Test
     public void testHeaderDuplicated() {
         String tap = """
-            TAP version 13
-            TAP version 13
-            1..1
-            ok 1
-            TAP end # a comment""";
+                TAP version 13
+                TAP version 13
+                1..1
+                ok 1
+                TAP end # a comment""";
         assertThrows(ParserException.class, () -> parser.parseTapStream(tap));
     }
 
     @Test
     public void testHeaderWithEmptyComment() {
         String tap = """
-            TAP version 13 #
-            1..1
-            ok 1""";
+                TAP version 13 #
+                1..1
+                ok 1""";
         TestSet testSet = parser.parseTapStream(tap);
         assertNull(testSet.getHeader().getComment());
     }
@@ -117,10 +135,10 @@ public class TestTap13Parser {
     @Test
     public void testHeaderWithComment() {
         String tap = """
-            TAP version 13 # a comment
-            1..1
-            ok 1
-            TAP end # a comment""";
+                TAP version 13 # a comment
+                1..1
+                ok 1
+                TAP end # a comment""";
         TestSet testSet = parser.parseTapStream(tap);
         assertEquals("a comment", testSet.getHeader().getComment().getText());
     }
@@ -128,9 +146,9 @@ public class TestTap13Parser {
     @Test
     public void testPlan() {
         String tap = """
-            TAP version 13 # a comment
-            1..1
-            ok 1""";
+                TAP version 13 # a comment
+                1..1
+                ok 1""";
         TestSet testSet = parser.parseTapStream(tap);
         assertEquals(Integer.valueOf(1), testSet.getPlan().getInitialTestNumber());
     }
@@ -138,29 +156,29 @@ public class TestTap13Parser {
     @Test
     public void testPlanDuplicated() {
         String tap = """
-            TAP version 13 # a comment
-            1..1
-            1..2
-            ok 1""";
+                TAP version 13 # a comment
+                1..1
+                1..2
+                ok 1""";
         assertThrows(ParserException.class, () -> parser.parseTapStream(tap));
     }
 
     @Test
     public void testPlanSkip() {
         String tap = """
-            TAP version 13 # a comment
-            1..1 # skip betsu ni
-            ok 1""";
+                TAP version 13 # a comment
+                1..1 # skip betsu ni
+                ok 1""";
         TestSet testSet = parser.parseTapStream(tap);
-        assertEquals("betsu ni", testSet.getPlan().getSkip().getReason());
+        assertEquals("betsu ni", testSet.getPlan().getSkip().reason());
     }
 
     @Test
     public void testPlanWithEmptyComment() {
         String tap = """
-            TAP version 13 # a comment
-            1..1 #
-            ok 1""";
+                TAP version 13 # a comment
+                1..1 #
+                ok 1""";
         TestSet testSet = parser.parseTapStream(tap);
         assertNull(testSet.getPlan().getComment());
     }
@@ -168,9 +186,9 @@ public class TestTap13Parser {
     @Test
     public void testPlanWithComment() {
         String tap = """
-            TAP version 13 # a comment
-            1..1 # a comment
-            ok 1""";
+                TAP version 13 # a comment
+                1..1 # a comment
+                ok 1""";
         TestSet testSet = parser.parseTapStream(tap);
         assertEquals("a comment", testSet.getPlan().getComment().getText());
     }

@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.consumer.subtestOrder;
 
 import org.junit.jupiter.api.Test;
@@ -46,20 +47,20 @@ public class TestSubtestOrder extends BaseTapTest {
     public void testProducingSubtests() {
         final TapConsumer consumer = TapConsumerFactory.makeTap13YamlConsumer();
         final TestSet testSet = consumer.load(new File(Objects.requireNonNull(TestSubtestOrder.class
-            .getResource("/org/tap4j/consumer/subtestOrder/subtest.tap")).getFile()));
+                .getResource("/org/tap4j/consumer/subtestOrder/subtest.tap")).getFile()));
         String expected = """
-            1..2
-            ok 1 - First test
-                1..1
+                1..2
+                ok 1 - First test
                     1..1
-                    ok 1 - Internal subtest subtest
-                ok 1 - Internal subtest
-            ok 2 - Some subtest
-            """;
+                        1..1
+                        ok 1 - Internal subtest subtest
+                    ok 1 - Internal subtest
+                ok 2 - Some subtest
+                """;
         assertEquals(expected, TapProducerFactory.makeTap13Producer().dump(testSet));
         assertNotNull(testSet.getTestResult(2).getSubtest());
         assertNotNull(testSet.getTestResult(2).getSubtest()
-            .getTestResult(1).getSubtest());
+                .getTestResult(1).getSubtest());
     }
 
 }

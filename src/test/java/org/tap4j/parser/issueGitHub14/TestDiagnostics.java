@@ -48,8 +48,8 @@ public class TestDiagnostics {
     public void testDiagnostics() {
         TapConsumer tapConsumer = TapConsumerFactory.makeTap13YamlConsumer();
         TestSet testSet = tapConsumer.load(new File(Objects.requireNonNull(TestDirectives.class
-                .getResource("/org/tap4j/parser/issueGitHub14/issue-14-tap-stream.tap"))
-            .getFile()));
+                        .getResource("/org/tap4j/parser/issueGitHub14/issue-14-tap-stream.tap"))
+                .getFile()));
 
         for (TestResult tr : testSet.getTestResults()) {
             if (tr.getTestNumber() == 3) {

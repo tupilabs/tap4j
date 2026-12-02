@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
+
 package org.tap4j.representer;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -55,14 +56,14 @@ public class TestTapJunitRepresenter {
         String s = r.representData(testSet);
 
         String expected = """
-            <?xml version="1.0" encoding="UTF-8" ?>
-            <testsuite failures="0" time="0.0" errors="0" skipped="0" tests="2" name="OnlySuccess">
-            <testcase time="0" classname="OnlySuccess" name="null">
-            </testcase>
-            <testcase time="0" classname="OnlySuccess" name="null">
-            </testcase>
-            </testsuite>
-            """;
+                <?xml version="1.0" encoding="UTF-8" ?>
+                <testsuite failures="0" time="0.0" errors="0" skipped="0" tests="2" name="OnlySuccess">
+                <testcase time="0" classname="OnlySuccess" name="null">
+                </testcase>
+                <testcase time="0" classname="OnlySuccess" name="null">
+                </testcase>
+                </testsuite>
+                """;
 
         assertEquals(expected, s, "Wrong XML output");
     }
@@ -79,17 +80,17 @@ public class TestTapJunitRepresenter {
         String s = r.representData(testSet2);
 
         String expected = """
-            <?xml version="1.0" encoding="UTF-8" ?>
-            <testsuite failures="1" time="0.0" errors="0" skipped="0" tests="3" name="WithFailures">
-            <testcase time="0" classname="WithFailures" name="null">
-            </testcase>
-            <testcase time="0" classname="WithFailures" name="null">
-            </testcase>
-            <testcase time="0" classname="WithFailures" name="null">
-            <failure message="null" type="Failure" />
-            </testcase>
-            </testsuite>
-            """;
+                <?xml version="1.0" encoding="UTF-8" ?>
+                <testsuite failures="1" time="0.0" errors="0" skipped="0" tests="3" name="WithFailures">
+                <testcase time="0" classname="WithFailures" name="null">
+                </testcase>
+                <testcase time="0" classname="WithFailures" name="null">
+                </testcase>
+                <testcase time="0" classname="WithFailures" name="null">
+                <failure message="null" type="Failure" />
+                </testcase>
+                </testsuite>
+                """;
 
         assertEquals(expected, s, "Wrong XML output");
     }

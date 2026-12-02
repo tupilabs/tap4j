@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,31 +23,25 @@
  */
 package org.tap4j.model;
 
-import java.io.Serializable;
-
 import org.tap4j.util.DirectiveValues;
+
+import java.io.Serial;
+import java.io.Serializable;
 
 /**
  * Represents a Test Directive. Usually it would be a TO DO or SKIP directive.
  *
+ * @param directiveValue Directive Value (TO DO, SKIP).
+ * @param reason Reason for the directive.
  * @since 1.0
  */
-public class Directive implements Serializable {
+public record Directive(DirectiveValues directiveValue, String reason) implements Serializable {
 
     /**
      * Serial Version UID.
      */
+    @Serial
     private static final long serialVersionUID = 8183935213177175225L;
-
-    /**
-     * Directive Value (TO DO, SKIP).
-     */
-    private final DirectiveValues directiveValue;
-
-    /**
-     * Reason for the directive.
-     */
-    private final String reason;
 
     /**
      * Constructor with parameters.
@@ -55,23 +49,22 @@ public class Directive implements Serializable {
      * @param directiveValue Directive Value.
      * @param reason Reason for the directive.
      */
-    public Directive(DirectiveValues directiveValue, String reason) {
-        super();
-        this.directiveValue = directiveValue;
-        this.reason = reason;
+    public Directive {
     }
 
     /**
      * @return Directive Value.
      */
-    public DirectiveValues getDirectiveValue() {
+    @Override
+    public DirectiveValues directiveValue() {
         return this.directiveValue;
     }
 
     /**
      * @return Reason for the directive.
      */
-    public String getReason() {
+    @Override
+    public String reason() {
         return this.reason;
     }
 

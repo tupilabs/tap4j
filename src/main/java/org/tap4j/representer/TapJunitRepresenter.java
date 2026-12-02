@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,9 +23,6 @@
  */
 package org.tap4j.representer;
 
-import java.io.PrintWriter;
-import java.io.StringWriter;
-
 import org.tap4j.model.BailOut;
 import org.tap4j.model.TapElement;
 import org.tap4j.model.TestResult;
@@ -33,9 +30,12 @@ import org.tap4j.model.TestSet;
 import org.tap4j.util.DirectiveValues;
 import org.tap4j.util.StatusValues;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
+
 
 /**
- * TAP JUnit representer. Outputs Junit XML.
+ * TAP JUnit representer. Outputs JUnit XML.
  *
  * @since 3.1
  */
@@ -60,10 +60,10 @@ public class TapJunitRepresenter implements Representer {
         StringWriter sw = new StringWriter();
         PrintWriter pw = new PrintWriter(sw);
         pw.println("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>"); // TBD: get
-                                                                   // encoding
-                                                                   // from
-                                                                   // dumper
-                                                                   // options
+        // encoding
+        // from
+        // dumper
+        // options
         Statuses statuses = this.getStatuses(testSet);
         pw.println("<testsuite failures=\"" + statuses.getFailures() + "\" "
                 + "time=\"" + statuses.getTime() + "\" errors=\""
@@ -78,7 +78,7 @@ public class TapJunitRepresenter implements Representer {
                         + ((TestResult) tapLine).getDescription() + "\">");
                 if (((TestResult) tapLine).getDirective() != null
                         && ((TestResult) tapLine).getDirective()
-                                .getDirectiveValue() == DirectiveValues.SKIP) {
+                        .directiveValue() == DirectiveValues.SKIP) {
                     pw.println("<skipped/>");
                 }
                 if (((TestResult) tapLine).getStatus() == StatusValues.NOT_OK) {
@@ -112,7 +112,7 @@ public class TapJunitRepresenter implements Representer {
         for (TestResult tr : testSet.getTestResults()) {
             statuses.setTests(statuses.getTests() + 1);
             if (tr.getDirective() != null
-                    && tr.getDirective().getDirectiveValue() == DirectiveValues.SKIP) {
+                    && tr.getDirective().directiveValue() == DirectiveValues.SKIP) {
                 statuses.setSkipped(statuses.getSkipped() + 1);
             } else if (tr.getStatus() == StatusValues.NOT_OK) {
                 statuses.setFailures(statuses.getFailures() + 1);
@@ -124,7 +124,7 @@ public class TapJunitRepresenter implements Representer {
 }
 
 /**
- * Helper class for Junit report.
+ * Helper class for JUnit report.
  *
  * @since 3.1
  */

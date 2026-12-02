@@ -1,7 +1,7 @@
 /*
  * The MIT License
  *
- * Copyright (c) 2010 tap4j team (see AUTHORS)
+ * Copyright (c) 2010-2026 tap4j team (see AUTHORS)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,10 +23,11 @@
  */
 package org.tap4j.model;
 
+import org.tap4j.util.StatusValues;
+
+import java.io.Serial;
 import java.util.LinkedList;
 import java.util.List;
-
-import org.tap4j.util.StatusValues;
 
 /**
  * A simple test result. Valid values are <em>OK</em> and <em>NOT OK</em>.
@@ -38,6 +39,7 @@ public class TestResult extends TapResult {
     /**
      * Serial Version UID.
      */
+    @Serial
     private static final long serialVersionUID = -2735372334488828166L;
 
     /**

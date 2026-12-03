@@ -1,0 +1,23 @@
+project = "tap4j"
+copyright = "2010–2026, TupiLabs"
+author = "TupiLabs"
+
+html_baseurl = "https://tupilabs.com/tap4j/"
+
+extensions = [
+    "myst_parser",
+]
+
+templates_path = ["_templates"]
+exclude_patterns = ["_build", "venv", "Thumbs.db", ".DS_Store"]
+
+html_theme = "pydata_sphinx_theme"
+
+html_title = "tap4j"
+
+html_theme_options = {
+    "github_url": "https://github.com/tupilabs/tap4j",
+    "show_toc_level": 2,
+    "navigation_depth": 3,
+    "collapse_navigation": False,
+}

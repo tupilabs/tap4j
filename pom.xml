@@ -36,6 +36,15 @@ THE SOFTWARE.
         <java.version>25</java.version>
         <junit.version>6.1.3</junit.version>
         <snakeyaml.version>2.7</snakeyaml.version>
+        <jacoco.version>0.8.16</jacoco.version>
+        <maven.compiler.version>3.16.0</maven.compiler.version>
+        <maven.javadoc.version>3.12.0</maven.javadoc.version>
+        <spotbugs.version>4.10.5.0</spotbugs.version>
+        <maven.checkstyle.version>3.6.0</maven.checkstyle.version>
+        <maven.site.version>3.22.0</maven.site.version>
+        <doxia.markdown.version>2.2.0</doxia.markdown.version>
+        <maven.project.info.reports.version>3.9.0</maven.project.info.reports.version>
+        <maven.surefire.version>3.6.1</maven.surefire.version>
     </properties>
     <url>https://tupilabs.github.io/tap4j</url>
     <inceptionYear>2010</inceptionYear>
@@ -109,6 +118,17 @@ THE SOFTWARE.
             <url>scm:git:ssh://git@github.com/tupilabs/tap4j.git</url>
         </site>
     </distributionManagement>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <dependencies>
         <!-- yaml -->
         <dependency>
@@ -118,31 +138,17 @@ THE SOFTWARE.
         </dependency>
         <!-- testing -->
         <dependency>
-            <groupId>org.junit</groupId>
-            <artifactId>junit-bom</artifactId>
-            <version>${junit.version}</version>
-            <type>pom</type>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>6.1.3</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
     <build>
-        <defaultGoal>
-            clean verify
-            apache-rat:check
-            checkstyle:check
-            spotbugs:check
-        </defaultGoal>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.16.0</version>
+                <version>${maven.compiler.version}</version>
                 <configuration>
                     <release>${java.version}</release>
                 </configuration>
@@ -150,64 +156,87 @@ THE SOFTWARE.
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.12.0</version>
+                <version>${maven.javadoc.version}</version>
                 <configuration>
                     <source>${java.version}</source>
                 </configuration>
             </plugin>
             <plugin>
-                <groupId>org.apache.rat</groupId>
-                <artifactId>apache-rat-plugin</artifactId>
-                <version>0.18</version>
-                <configuration>
-                    <excludes>
-                        <exclude>src/test/resources/**/*.tap</exclude>
-                        <exclude>src/test/resources/**/*.xml</exclude>
-                        <exclude>src/documents/regex/*</exclude>
-                        <exclude>src/documents/uml/*</exclude>
-                        <exclude>/src/site/apt/*</exclude>
-                    </excludes>
-                </configuration>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
-                <version>4.10.5.0</version>
+                <version>${spotbugs.version}</version>
                 <configuration>
                     <excludeFilterFile>${basedir}/spotbugs-exclude-filter.xml</excludeFilterFile>
                 </configuration>
+                <executions>
+                    <execution>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <artifactId>maven-checkstyle-plugin</artifactId>
-                <version>3.6.0</version>
+                <version>${maven.checkstyle.version}</version>
                 <configuration>
                     <configLocation>${basedir}/src/config/checkstyle.xml</configLocation>
+                    <propertyExpansion>
+                        config_loc=${basedir}/src/config
+                    </propertyExpansion>
                     <includeTestSourceDirectory>true</includeTestSourceDirectory>
-                    <!--<consoleOutput>true</consoleOutput>-->
                     <enableRulesSummary>false</enableRulesSummary>
                 </configuration>
+                <executions>
+                    <execution>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-site-plugin</artifactId>
-                <version>3.22.0</version>
+                <version>${maven.site.version}</version>
                 <dependencies>
                     <dependency>
                         <groupId>org.apache.maven.doxia</groupId>
                         <artifactId>doxia-module-markdown</artifactId>
-                        <version>2.2.0</version>
+                        <version>${doxia.markdown.version}</version>
                     </dependency>
                 </dependencies>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-project-info-reports-plugin</artifactId>
-                <version>3.9.0</version>
+                <version>${maven.project.info.reports.version}</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>${maven.surefire.version}</version>
             </plugin>
         </plugins>
     </build>

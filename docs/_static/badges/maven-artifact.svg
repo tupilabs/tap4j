@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="175" height="20" role="img" aria-label="Maven artifact: org.tap4j">
+    <title>Maven artifact: org.tap4j</title>
+    <linearGradient id="b" x2="0" y2="100%">
+        <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+        <stop offset="1" stop-opacity=".1"/>
+    </linearGradient>
+    <clipPath id="r">
+        <rect width="175" height="20" rx="3" fill="#fff"/>
+    </clipPath>
+    <g clip-path="url(#r)">
+        <rect width="60" height="20" fill="#555"/>
+        <rect x="60" width="115" height="20" fill="#007ec6"/>
+        <rect width="175" height="20" fill="url(#b)"/>
+    </g>
+    <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">
+        <text x="30" y="14">Maven</text>
+        <text x="117.5" y="14">org.tap4j:tap4j</text>
+    </g>
+</svg>

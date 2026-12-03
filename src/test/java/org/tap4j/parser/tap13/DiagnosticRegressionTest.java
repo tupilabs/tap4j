@@ -63,7 +63,7 @@ public class DiagnosticRegressionTest {
         machine.accept(new DiagnosticContentEvent("value: [broken", 3, 2));
         machine.accept(new DiagnosticEndEvent(4, 2));
         assertEquals("could not parse original diagnostic YAML data", context.getRootTestSet()
-                .getTestResults().get(0).getDiagnostic().get("TAP processing error"));
+                .getTestResults().getFirst().getDiagnostic().get("TAP processing error"));
     }
 
     @Test

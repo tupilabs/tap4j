@@ -19,6 +19,9 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
+# The MIT License
+#
+# Copyright (c) 2010-2026 tap4j team (see AUTHORS)
 
 name: CI
 
@@ -28,21 +31,36 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.experimental }}
+    name: Build (Java ${{ matrix.java }})
+    runs-on: ubuntu-latest
+
     strategy:
+      fail-fast: false
       matrix:
-        os: [ ubuntu-latest ]
         java: [ 25 ]
-        experimental: [ false ]
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: Set up JDK ${{ matrix.java }}
         uses: actions/setup-java@v4
         with:
-          distribution: adopt
+          distribution: temurin
           java-version: ${{ matrix.java }}
+          cache: maven
+
       - name: Build with Maven
-        run: mvn -V --no-transfer-progress
+        run: ./mvnw -B -V -ntp clean verify
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          files: target/site/jacoco/jacoco.xml
+          fail_ci_if_error: true
+          token: ${{ secrets.CODECOV_TOKEN }}

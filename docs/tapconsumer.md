@@ -1,6 +1,5 @@
 # TAP Consumer
 
-
 A **TAP Consumer** interprets the output of a TAP Producer to determine
 how many tests were executed, which tests succeeded or failed, and what
 diagnostic information is available.

@@ -1,14 +1,13 @@
 # Perl Integration Tests
 
-
 In version 1.4.6 new tests were created to integrate tap4j and Perl. This is
 done by using [Patrick LeBoutiliier](http://search.cpan.org/~patl)
 fantastic metatap script. This is metatap's description from
 [CPAN](http://search.cpan.org/~patl/metatap-0.01/).
 
 "metatap is a simple testing tool for TAP producers. It reads TAP from standard
-input, along with the expected results on the command line. It then produces
-(and optionally runs) TAP describing how the input TAP was interpreted by
+input, along with the expected results on the command line. It then produces (and optionally runs) TAP describing how
+the input TAP was interpreted by
 TAP::Harness."
 
 If you are building tap4j from source you can execute the tests by running

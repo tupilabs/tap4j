@@ -1,6 +1,5 @@
 # YAMLish (diagnostics)
 
-
 tap4j supports a YAML-based format called **[YAML](http://www.yaml.org)ish**.
 It is a subset of YAML that allows you to associate structured diagnostic
 information with individual test results.

@@ -1,6 +1,5 @@
 # tap4j
 
-
 ## Introduction
 
 tap4j is a Java implementation of the **Test Anything Protocol (TAP)**.
@@ -16,7 +15,7 @@ interpret, and report them.
 TAP has two main components:
 
 * **TAP Producer**: Responsible for generating a TAP stream containing
-test execution results.
+  test execution results.
 
 * **TAP Consumer**: Responsible for reading and interpreting a TAP stream.
 
@@ -37,17 +36,17 @@ not ok 4 - Summarized correctly # TODO Not written yet
 In this example:
 
 * The first line (`1..4`) declares that the test plan contains
-four tests.
+  four tests.
 
 * Lines beginning with `ok` indicate successful tests.
 
 * Lines beginning with `not ok` indicate failed tests.
 
 * Lines beginning with `#` are comments and are ignored by TAP
-consumers.
+  consumers.
 
 * The `TODO` directive indicates a test that is not yet implemented
-or is expected to fail.
+  or is expected to fail.
 
 ## Presentations
 

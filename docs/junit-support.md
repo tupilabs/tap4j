@@ -1,23 +1,22 @@
 # JUnit support
 
-
 If you have tests written with JUnit, you can easily annotate your tests
 to run with one of the test runners from tap4j, or specify a listener in
 your project pom.
 
 ## TAP JUnit runners
 
-The TAP Junit runners simply add a listener to the list of notifiers. They are
-organized under the **org.tap4j.ext.junit.runner** package.
+The TAP JUnit runners simply add a listener to the list of notifiers. They are
+organised under the **org.tap4j.ext.junit.runner** package.
 
-| Runner | Feature |
-| --- | --- |
-| TapRunnerClass | Outputs TAP per class |
-| TapRunnerClassYaml | Outputs TAP per class with YAML |
-| TapRunnerMethod | Outputs TAP per method |
+| Runner              | Feature                          |
+|---------------------|----------------------------------|
+| TapRunnerClass      | Outputs TAP per class            |
+| TapRunnerClassYaml  | Outputs TAP per class with YAML  |
+| TapRunnerMethod     | Outputs TAP per method           |
 | TapRunnerMethodYaml | Outputs TAP per method with YAML |
-| TapRunnerSuite | Outputs TAP per suite |
-| TapRunnerSuiteYaml | Outputs TAP per suite with YAML |
+| TapRunnerSuite      | Outputs TAP per suite            |
+| TapRunnerSuiteYaml  | Outputs TAP per suite with YAML  |
 
 Here is a sample of how to use one of the runners above with your tests. It
 will create two TAP files, one for each method. If you used the YAML version,
@@ -70,16 +69,16 @@ ok 1 - test.SimpleTest:testA
 ## TAP JUnit listeners
 
 You can also use tap4j extensions in your JUnit project using Maven. They are
-organized under the **org.tap4j.ext.junit.listener** package.
+organised under the **org.tap4j.ext.junit.listener** package.
 
-| Listener | Feature |
-| --- | --- |
-| TapListenerClass | Outputs TAP per class |
-| TapListenerClassYaml | Outputs TAP per class with YAML |
-| TapListenerMethod | Outputs TAP per method |
+| Listener              | Feature                          |
+|-----------------------|----------------------------------|
+| TapListenerClass      | Outputs TAP per class            |
+| TapListenerClassYaml  | Outputs TAP per class with YAML  |
+| TapListenerMethod     | Outputs TAP per method           |
 | TapListenerMethodYaml | Outputs TAP per method with YAML |
-| TapListenerSuite | Outputs TAP per suite |
-| TapListenerSuiteYaml | Outputs TAP per suite with YAML |
+| TapListenerSuite      | Outputs TAP per suite            |
+| TapListenerSuiteYaml  | Outputs TAP per suite with YAML  |
 
 ```text
 <build>
@@ -104,5 +103,5 @@ organized under the **org.tap4j.ext.junit.listener** package.
 </build>
 ```
 
-The **tap.junit.results** system property is optional. By default all listeners
+The **tap.junit.results** system property is optional. By default, all listeners
 output to target/.

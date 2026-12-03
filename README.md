@@ -26,6 +26,8 @@ THE SOFTWARE.
 
 [![Build status](https://github.com/tupilabs/tap4j/actions/workflows/main.yml/badge.svg)](https://github.com/tupilabs/tap4j/actions/workflows/main.yml)
 [![codecov](https://codecov.io/gh/tupilabs/tap4j/graph/badge.svg?token=QdiuxQXrqR)](https://codecov.io/gh/tupilabs/tap4j)
+[![Maven artifact](docs/_static/badges/maven-artifact.svg)](https://central.sonatype.com/artifact/org.tap4j/tap4j)
+[![License](docs/_static/badges/license-mit.svg)](LICENSE)
 
 tap4j – Simple implementation of the [Test Anything Protocol](http://www.testanything.org) (TAP) for Java.
 

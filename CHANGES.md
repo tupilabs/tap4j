@@ -40,3 +40,8 @@ THE SOFTWARE.
 - Fixed RAT issues.
 - Added CHANGES.md file.
 - Updated links and information in README.md.
+- **tap4j TAP 13 parser was rewritten from a regex-based, line-oriented, to a event-driven, state-machine
+  line-oriented parser #89
+- Maven plug-ins versions updated and CheckStyle issues fixed #89
+- Codecov coverage enabled using JaCoCo #89
+- Replaced Apache Maven Site plug-in by Sphinx #89

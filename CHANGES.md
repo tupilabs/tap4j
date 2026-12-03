@@ -45,3 +45,4 @@ THE SOFTWARE.
 - Maven plug-ins versions updated and CheckStyle issues fixed #89
 - Codecov coverage enabled using JaCoCo #89
 - Replaced Apache Maven Site plug-in by Sphinx #89
+- Added coverage, Apache Maven, Licence badges to README.md #90

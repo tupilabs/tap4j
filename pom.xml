@@ -41,9 +41,8 @@ THE SOFTWARE.
         <maven.javadoc.version>3.12.0</maven.javadoc.version>
         <spotbugs.version>4.10.5.0</spotbugs.version>
         <maven.checkstyle.version>3.6.0</maven.checkstyle.version>
-        <maven.site.version>3.22.0</maven.site.version>
-        <doxia.markdown.version>2.2.0</doxia.markdown.version>
-        <maven.project.info.reports.version>3.9.0</maven.project.info.reports.version>
+        <exec.maven.version>3.5.0</exec.maven.version>
+        <sphinx.build>sphinx-build</sphinx.build>
         <maven.surefire.version>3.6.1</maven.surefire.version>
     </properties>
     <url>https://tupilabs.github.io/tap4j</url>
@@ -112,12 +111,6 @@ THE SOFTWARE.
         <url>https://github.com/tupilabs/tap4j</url>
         <tag>HEAD</tag>
     </scm>
-    <distributionManagement>
-        <site>
-            <id>tap4j-github-site</id>
-            <url>scm:git:ssh://git@github.com/tupilabs/tap4j.git</url>
-        </site>
-    </distributionManagement>
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -219,19 +212,36 @@ THE SOFTWARE.
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-site-plugin</artifactId>
-                <version>${maven.site.version}</version>
-                <dependencies>
-                    <dependency>
-                        <groupId>org.apache.maven.doxia</groupId>
-                        <artifactId>doxia-module-markdown</artifactId>
-                        <version>${doxia.markdown.version}</version>
-                    </dependency>
-                </dependencies>
+                <version>3.22.0</version>
+                <executions>
+                    <execution>
+                        <id>default-site</id>
+                        <phase>none</phase>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-project-info-reports-plugin</artifactId>
-                <version>${maven.project.info.reports.version}</version>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>${exec.maven.version}</version>
+                <executions>
+                    <execution>
+                        <id>sphinx-site</id>
+                        <phase>site</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>${sphinx.build}</executable>
+                            <arguments>
+                                <argument>-b</argument>
+                                <argument>html</argument>
+                                <argument>${project.basedir}/docs</argument>
+                                <argument>${project.build.directory}/site</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

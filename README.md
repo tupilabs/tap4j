@@ -60,6 +60,21 @@ include extra information about your tests, such as attachments.
 
 See [CHANGES.md](CHANGES.md).
 
+## Building documentation
+
+Install the documentation dependencies in a Python virtual environment:
+
+```sh
+python3 -m venv docs/venv
+. docs/venv/bin/activate
+python -m pip install -r docs/requirements.txt
+```
+
+Run `./mvnw site` to build the Sphinx HTML site in `target/site`, or
+`make -C docs html` to build it in `target/site/html`. With the virtual
+environment inactive, use `./mvnw site -Dsphinx.build=docs/venv/bin/sphinx-build`
+or `make -C docs html SPHINXBUILD=venv/bin/sphinx-build`.
+
 ## License
 
 See [LICENSE](LICENSE).

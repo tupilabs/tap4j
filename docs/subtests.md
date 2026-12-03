@@ -2,7 +2,7 @@
 
 
 Subtests are test sets nested within individual test results. They allow you to
-organize related tests hierarchically, providing an organizational structure
+organise related tests hierarchically, providing an organisational structure
 similar to test suites in frameworks such as JUnit and TestNG.
 
 Consider the following example:

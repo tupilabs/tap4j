@@ -1,6 +1,5 @@
 # Related projects
 
-
 This page lists projects similar to tap4j.
 
 * [JTap](https://web.archive.org/web/20211025142515/https://solucorp.solutions/repos/solucorp/JTap/trunk/)

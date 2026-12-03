@@ -1,6 +1,5 @@
 # TAP Directives
 
-
 TAP directives provide additional information about individual test results.
 They modify how a test result should be interpreted by a TAP consumer.
 
@@ -43,7 +42,7 @@ is installed.
 
 ## Case Sensitivity
 
-Before tap4j 2.0.5, the parser recognized only uppercase SKIP and TODO
+Before tap4j 2.0.5, the parser recognised only uppercase SKIP and TODO
 directives. Consequently, lowercase directives were not interpreted
 correctly.
 
@@ -55,7 +54,7 @@ old tap-l mailing list.
 As a result, tap4j 2.0.5 introduced support for both uppercase and
 lowercase directives.
 
-The following forms are therefore recognized:
+The following forms are therefore recognised:
 
 ```text
 ok 3 - # SKIP Dependency unavailable

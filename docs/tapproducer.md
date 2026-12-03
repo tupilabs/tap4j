@@ -1,6 +1,5 @@
 # TAP Producer
 
-
 A **TAP Producer** generates a TAP stream from a set of test results.
 The resulting stream can be written to a file, sent over a network,
 stored in a database, or embedded in another format, provided that

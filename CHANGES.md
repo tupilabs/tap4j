@@ -40,10 +40,15 @@ THE SOFTWARE.
 - Fixed RAT issues.
 - Added CHANGES.md file.
 - Updated links and information in README.md.
-- **tap4j TAP 13 parser was rewritten from a regex-based, line-oriented, to a event-driven, state-machine
+- **tap4j TAP 13 parser was rewritten from a regex-based, line-oriented, to a event-driven, state-machine**
   line-oriented parser #89
 - Maven plug-ins versions updated and CheckStyle issues fixed #89
 - Codecov coverage enabled using JaCoCo #89
 - Replaced Apache Maven Site plug-in by Sphinx #89
 - Added coverage, Apache Maven, Licence badges to README.md #90
 - Restructured website content #97
+- Bump org.apache.maven:apache-maven from 3.9.9 to 3.10.2 - #96
+- Bump org.codehaus.mojo:exec-maven-plugin from 3.5.0 to 3.8.0 - #94
+- Update pydata-sphinx-theme requirement from ==0.19.* to ==0.24.* in /docs - #95
+
+

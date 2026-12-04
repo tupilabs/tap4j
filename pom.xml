@@ -41,7 +41,7 @@ THE SOFTWARE.
         <maven.javadoc.version>3.12.0</maven.javadoc.version>
         <spotbugs.version>4.10.5.0</spotbugs.version>
         <maven.checkstyle.version>3.6.0</maven.checkstyle.version>
-        <exec.maven.version>3.5.0</exec.maven.version>
+        <exec.maven.version>3.8.0</exec.maven.version>
         <sphinx.build>sphinx-build</sphinx.build>
         <maven.surefire.version>3.6.1</maven.surefire.version>
     </properties>

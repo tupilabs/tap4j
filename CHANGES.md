@@ -46,3 +46,4 @@ THE SOFTWARE.
 - Codecov coverage enabled using JaCoCo #89
 - Replaced Apache Maven Site plug-in by Sphinx #89
 - Added coverage, Apache Maven, Licence badges to README.md #90
+- Restructured website content #97

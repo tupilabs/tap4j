@@ -14,6 +14,8 @@ exclude_patterns = ["_build", "venv", "Thumbs.db", ".DS_Store"]
 html_theme = "pydata_sphinx_theme"
 
 html_title = "tap4j"
+html_static_path = ["_static"]
+html_css_files = ["custom.css"]
 
 html_theme_options = {
     "github_url": "https://github.com/tupilabs/tap4j",

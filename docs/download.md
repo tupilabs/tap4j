@@ -1,4 +1,4 @@
-# Download
+# Installation
 
 ## Maven artefact
 

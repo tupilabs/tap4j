@@ -50,5 +50,6 @@ THE SOFTWARE.
 - Bump org.apache.maven:apache-maven from 3.9.9 to 3.10.2 - #96
 - Bump org.codehaus.mojo:exec-maven-plugin from 3.5.0 to 3.8.0 - #94
 - Update pydata-sphinx-theme requirement from ==0.19.* to ==0.24.* in /docs - #95
-
+- Update sphinx requirement from ==8.1.* to ==9.2.* in /docs - #93
+- Update myst-parser requirement from ==4.0.* to ==5.2.* in /docs - #92
 

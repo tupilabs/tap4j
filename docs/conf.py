@@ -22,4 +22,8 @@ html_theme_options = {
     "show_toc_level": 2,
     "navigation_depth": 3,
     "collapse_navigation": False,
+
+    "footer_start": ["tupilabs-footer"],
+    "footer_center": [],
+    "footer_end": ["sphinx-version", "theme-version"],
 }

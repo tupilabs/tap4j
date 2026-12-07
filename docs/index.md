@@ -9,7 +9,7 @@ Share test results in a simple, and human-readable format.
 [Install tap4j](download.md) · [Get started](getting-started.md) · [Browse the documentation](documentation.md)
 ```
 
-## A Java Library for Test Anything Protocol
+## A Java Library for the Test Anything Protocol
 
 The [Test Anything Protocol](https://testanything.org/) (TAP) describes test
 results as plain text. A producer writes a stream, and a consumer reads it:

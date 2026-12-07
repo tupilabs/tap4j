@@ -105,5 +105,5 @@ See [AUTHORS](AUTHORS) or [pom.xml](pom.xml) for information regarding the autho
     </a>
 </p>
 
-For commercial support, please get contact us via [@tupilabs](https://bsky.app/profile/tupilabs.com).
+For commercial support, please contact us via [@tupilabs](https://bsky.app/profile/tupilabs.com).
 

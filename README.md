@@ -100,7 +100,11 @@ or pom.xml for Licensing.
 
 ## Sponsors
 
-[![TupiLabs](./docs/_static/logos/tupilabs.png)](https://tupilabs.github.io/)
+<p align="center">
+    <a href="https://tupilabs.github.io/">
+        <img src="./docs/_static/logos/tupilabs.png" alt="TupiLabs" width="50%" />
+    </a>
+</p>
 
 Please contact @kinow on GitHub or BlueSky if you would like to sponsor development
 of this project.

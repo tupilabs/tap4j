@@ -106,5 +106,5 @@ or pom.xml for Licensing.
     </a>
 </p>
 
-Please contact @kinow on GitHub or BlueSky if you would like to sponsor development
-of this project.
+For commercial support, please get contact us via [@tupilabs](https://bsky.app/profile/tupilabs.com).
+

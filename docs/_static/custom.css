@@ -14,3 +14,23 @@
 .landing-hero p:last-child {
     margin-bottom: 0;
 }
+
+/* Header branding */
+.navbar-brand {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-brand img.logo__image {
+    max-height: 42px;
+    width: auto;
+    margin: 0;
+}
+
+.navbar-brand .logo__title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
+}

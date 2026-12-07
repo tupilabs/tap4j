@@ -18,6 +18,12 @@ html_static_path = ["_static"]
 html_css_files = ["custom.css"]
 
 html_theme_options = {
+    "logo": {
+        "image_light": "_static/logos/tupilabs-mascot.png",
+        "image_dark": "_static/logos/tupilabs-mascot.png",
+        "text": "tap4j",
+    },
+
     "github_url": "https://github.com/tupilabs/tap4j",
     "show_toc_level": 2,
     "navigation_depth": 3,

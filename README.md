@@ -95,8 +95,7 @@ See [SECURITY.md](SECURITY.md).
 
 ## Authors and licensing
 
-See [AUTHORS](AUTHORS) or [pom.xml](pom.xml) for information regarding the authors and LICENSE
-or pom.xml for Licensing.
+See [AUTHORS](AUTHORS) or [pom.xml](pom.xml) for information regarding the authors.
 
 ## Sponsors
 

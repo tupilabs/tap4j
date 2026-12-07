@@ -30,6 +30,7 @@ THE SOFTWARE.
 [![License](docs/_static/badges/license-mit.svg)](LICENSE)
 
 tap4j – Simple implementation of the [Test Anything Protocol](http://www.testanything.org) (TAP) for Java.
+The documentation is available at <https://tupilabs.github.io/tap4j/>.
 
 tap4j was created in 2010 with the intention of implementing a producer and a
 consumer for TAP in Java.
@@ -96,3 +97,10 @@ See [SECURITY.md](SECURITY.md).
 
 See AUTHORS or pom.xml for information regarding the authors and LICENSE
 or pom.xml for Licensing.
+
+## Sponsors
+
+[![TupiLabs](./docs/_static/logos/tupilabs.png)](https://tupilabs.github.io/)
+
+Please contact @kinow on GitHub or BlueSky if you would like to sponsor development
+of this project.

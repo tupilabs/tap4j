@@ -34,4 +34,4 @@ THE SOFTWARE.
 
 ## Reporting a Vulnerability
 
-Please contact @kinow on GitHub or Twitter if you have found any vulnerabilities. Thank you!
+Please contact @kinow on GitHub or BlueSky if you have found any vulnerabilities. Thank you!

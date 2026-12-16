@@ -32,9 +32,10 @@ THE SOFTWARE.
 - Bumped dependencies.
 - Bumped Java to 25.
 - Bump com.github.spotbugs:spotbugs-maven-plugin from 4.10.3.0 to 4.10.5.0 #84
+- Bump org.apache.maven:apache-maven from 3.10.2 to 3.10.3 #98
 - Bump org.apache.maven.doxia:doxia-module-markdown from 2.1.0 to 2.2.0 #85
 - Bump org.apache.maven.plugins:maven-compiler-plugin from 3.15.0 to 3.16.0
-- Bump org.apache.maven.plugins:maven-surefire-plugin from 3.6.0-M1 to 3.6.0
+- Bump org.apache.maven.plugins:maven-surefire-plugin from 3.6.0-M1 to 3.7.0 #99
 - Bump org.junit.jupiter:junit-jupiter from 6.1.2 to 6.1.3
 - Bump org.yaml:snakeyaml from 2.6 to 2.7
 - Fixed RAT issues.
@@ -47,9 +48,9 @@ THE SOFTWARE.
 - Replaced Apache Maven Site plug-in by Sphinx #89
 - Added coverage, Apache Maven, Licence badges to README.md #90
 - Restructured website content #97
-- Bump org.apache.maven:apache-maven from 3.9.9 to 3.10.2 - #96
-- Bump org.codehaus.mojo:exec-maven-plugin from 3.5.0 to 3.8.0 - #94
-- Update pydata-sphinx-theme requirement from ==0.19.* to ==0.24.* in /docs - #95
-- Update sphinx requirement from ==8.1.* to ==9.2.* in /docs - #93
-- Update myst-parser requirement from ==4.0.* to ==5.2.* in /docs - #92
+- Bump org.apache.maven:apache-maven from 3.9.9 to 3.10.2 #96
+- Bump org.codehaus.mojo:exec-maven-plugin from 3.5.0 to 3.8.0 #94
+- Update pydata-sphinx-theme requirement from ==0.19.* to ==0.25.* in /docs #95 #100
+- Update sphinx requirement from ==8.1.* to ==9.2.* in /docs #93
+- Update myst-parser requirement from ==4.0.* to ==5.2.* in /docs #92
 

@@ -53,4 +53,4 @@ THE SOFTWARE.
 - Update pydata-sphinx-theme requirement from ==0.19.* to ==0.25.* in /docs #95 #100
 - Update sphinx requirement from ==8.1.* to ==9.2.* in /docs #93
 - Update myst-parser requirement from ==4.0.* to ==5.2.* in /docs #92
-
+- Added a test case that parses all files under `parser/valid-files` and expects them to pass #101

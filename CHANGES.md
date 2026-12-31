@@ -36,6 +36,7 @@ THE SOFTWARE.
 - Bump org.apache.maven.doxia:doxia-module-markdown from 2.1.0 to 2.2.0 #85
 - Bump org.apache.maven.plugins:maven-compiler-plugin from 3.15.0 to 3.16.0
 - Bump org.apache.maven.plugins:maven-surefire-plugin from 3.6.0-M1 to 3.7.0 #99
+- Bump org.apache.maven.wrapper:maven-wrapper from 3.3.4 to 3.4.0 #102
 - Bump org.junit.jupiter:junit-jupiter from 6.1.2 to 6.1.3
 - Bump org.yaml:snakeyaml from 2.6 to 2.7
 - Fixed RAT issues.
